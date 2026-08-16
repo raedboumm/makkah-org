@@ -291,16 +291,19 @@ h2{
   display:inline-block;
 }
 
-/* ===== record : 6 boxes, 3 + 3 ===== */
+/* ===== record : up to 3 per row, last row stays centred ===== */
 .record{
+  --gap:clamp(.8rem,2vw,1.1rem);
   margin:0;
   width:100%;
-  display:grid;
-  gap:clamp(.8rem,2vw,1.1rem);
-  grid-template-columns:1fr;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:var(--gap);
 }
-@media (min-width:34rem){ .record{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:56rem){ .record{grid-template-columns:repeat(3,1fr)} }
+.card{flex:1 1 15rem;max-width:100%}
+@media (min-width:34rem){ .card{max-width:calc((100% - var(--gap)) / 2)} }
+@media (min-width:56rem){ .card{max-width:calc((100% - 2 * var(--gap)) / 3)} }
 
 .card{
   position:relative;
@@ -465,6 +468,13 @@ footer::before{
 footer .wrap{gap:.2rem}
 footer p{margin:0}
 footer .org{color:var(--gold-soft);font-weight:700}
+footer .copy{
+  margin-top:clamp(.9rem,3vw,1.25rem);
+  padding-top:clamp(.9rem,3vw,1.25rem);
+  border-top:1px solid var(--band-rule);
+  width:min(100%,28rem);
+  font-size:.95em;
+}
 
 /* ===== entrance ===== */
 @media (prefers-reduced-motion:no-preference){
@@ -507,8 +517,7 @@ footer .org{color:var(--gold-soft);font-weight:700}
       <i class="c tr" aria-hidden="true"></i><i class="c tl" aria-hidden="true"></i>
       <i class="c br" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i>
       <p class="statement">
-        مؤسسة تعظيم البلد الحرام مؤسسة أهلية مستقلة غير ربحية، مسجلة لدى المركز الوطني لتنمية القطاع غير الربحي برقم ترخيص <span class="t">1100535400</span>. النطاق <span class="t">makkah.org.sa</span> هو النطاق الرسمي للمؤسسة، ويستخدم لموقعها الرسمي وبريدها الإلكتروني وخدمات Google Workspace. أما <span class="t">allmakkah.com</span> فهو نطاق مخصص لبرنامج «مكة كلها حرم»، أحد برامج المؤسسة، ولا يمثل كيانًا قانونيًا مستقلًا.
-      </p>
+        مؤسسة تعظيم البلد الحرام مؤسسة أهلية مستقلة غير ربحية، مسجلة لدى المركز الوطني لتنمية القطاع غير الربحي برقم ترخيص <span class="t">1100535400</span>
     </div>
   </section>
 
@@ -546,34 +555,11 @@ footer .org{color:var(--gold-soft);font-weight:700}
         <dd><span class="num">makkah.org.sa</span></dd>
       </div>
 
-      <div class="card">
-        <dt><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><span class="lbl">البريد الرسمي</span></dt>
-        <dd><span class="num">@makkah.org.sa</span></dd>
-      </div>
+      
 
     </dl>
   </section>
 
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <section>
-    <div class="head">
-      <span class="mark" aria-hidden="true"></span>
-      <h2>النطاقات وارتباطها بالمؤسسة</h2>
-    </div>
-    <div class="domains">
-      <div class="domain is-official">
-        <span class="tag">النطاق الرسمي</span>
-        <span class="name">makkah.org.sa</span>
-        <span class="role">الموقع الرسمي للمؤسسة، وبريدها الإلكتروني، وخدمات Google Workspace.</span>
-      </div>
-      <div class="domain">
-        <span class="tag">نطاق برنامج</span>
-        <span class="name">allmakkah.com</span>
-        <span class="role">نطاق مخصص لبرنامج «مكة كلها حرم»، أحد برامج المؤسسة، ولا يمثل كيانًا قانونيًا مستقلًا.</span>
-      </div>
-    </div>
-  </section>
 
   <div class="ornament" aria-hidden="true"><i></i></div>
 
@@ -594,7 +580,7 @@ footer .org{color:var(--gold-soft);font-weight:700}
 <footer>
   <div class="wrap">
     <p>صادرة عن <span class="org">مؤسسة تعظيم البلد الحرام</span> لأغراض توثيق ملكية النطاق.</p>
-    <p>آخر تحديث: 16 أغسطس 2026</p>
+    <p class="copy">&copy; <span class="org">مؤسسة تعظيم البلد الحرام</span>. جميع حقوق النشر محفوظة ٢٠٢٦</p>
   </div>
 </footer>
 
